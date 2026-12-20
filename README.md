@@ -1,15 +1,21 @@
-Binary SONIA TCRb (`humanTRB`) and HLA amino acid residue dosage (Ishigaki et al., 2022) encoding for Emerson et al. (2017)
+#### Binary SONIA TCRβ (`humanTRB`) and HLA amino acid residue dosage (Ishigaki et al., 2022) encoding for Emerson et al. (2017) ####
 
-Note: because `HLA_features.txt` provides binary allele presence $`x_{d,\alpha} \in \{0,1\}`$ (or `NA` when untyped) rather than explicit copy counts, diploid allele dosage $`c_{d,\alpha} \in \{0, 1, 2\}`$ is inferred per typed donor $`d`$ for each classical HLA locus $`L`$ where $`\mathcal{A}_L`$ represents the set of typed 4-digit classical HLA alleles:
+Each productive TCRβ sequence (CDR3, V, J) is encoded via `humanTRB` in SONIA (`Sonia(pgen_model=humanTRB)`) into a binary feature vector $`s \in \{0,1\}^F`$ where $`F = 1797`$.
+
+For each classical HLA locus $`L`$, let $`\mathcal{A}_L`$ represent the set of typed 4-digit classical HLA alleles. For each polymorphic amino acid position $`p`$ at locus $`L`$. define $`m_p`$ as the total number of distinct residues and $`\{a_1,\dots,a_{m_p}\}`$ as the distinct residues. We may partition thus partition $`\mathcal{A}_L`$ via $`\mathcal{A}_L = \bigsqcup_{r=1}^{m_p} \mathcal{A}_{p,r}`$, where $`\mathcal{A}_{p,r}`$ contains all typed 4-digit classical alleles carrying residue $`a_r`$ at site $`p`$.
+
+For each typed 4-digit classical HLA allele $`\alpha`$, `HLA_features.txt` provides binary allele presence $`x_{d,\alpha} \in \{0,1\}`$ (or `NA` when untyped) as opposed to allele counts, diploid allele dosage $`c_{d,\alpha} \in \{0, 1, 2\}`$ is inferred per donor $`d`$ for each $`L`$:
 
 ```math
 c_{d,\alpha} =
 \begin{cases}
     2\, x_{d,\alpha} & \text{if } \sum_{\alpha' \in \mathcal{A}_L} x_{d,\alpha'} = 1 \quad (\text{inferred homozygote}), \\
     x_{d,\alpha}     & \text{if } \sum_{\alpha' \in \mathcal{A}_L} x_{d,\alpha'} = 2 \quad (\text{heterozygote}), \\
-    \text{NA}        & \text{if untyped or zero-call at locus } L.
+    \text{NA}        & \text{if untyped at locus } L.
 \end{cases}
 ```
+
+Thus, the amino acid residue dosage $`g_{d, p, r}`$ for donor $`d`$ at site $`p`$ and residue $`r`$ is $`\sum_{\alpha \in \mathcal{A}_{p,r}} c_{d,\alpha} \in \{0, 1, 2\}`$.
 
 #### References ####
 
