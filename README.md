@@ -2,7 +2,7 @@
 
 Each productive TCRβ sequence (CDR3, V, J) is encoded via `humanTRB` in SONIA (`Sonia(pgen_model=humanTRB)`) into a binary feature vector $`s \in \{0,1\}^F`$ where $`F = 1797`$.
 
-For each classical HLA locus $`L`$, let $`\mathcal{A}_L`$ represent the set of typed 4-digit classical HLA alleles. For each polymorphic amino acid position $`p`$ at locus $`L`$. define $`m_p`$ as the total number of distinct residues and $`\{a_1,\dots,a_{m_p}\}`$ as the distinct residues. We may partition thus partition $`\mathcal{A}_L`$ via $`\mathcal{A}_L = \bigsqcup_{r=1}^{m_p} \mathcal{A}_{p,r}`$, where $`\mathcal{A}_{p,r}`$ contains all typed 4-digit classical alleles carrying residue $`a_r`$ at site $`p`$.
+For each classical HLA locus $`L`$, let $`\mathcal{A}_L`$ represent the set of typed 4-digit classical HLA alleles. For each polymorphic amino acid position $`p`$ at locus $`L`$. define $`m_p`$ as the total number of distinct residues and $`\{a_1,\dots,a_{m_p}\}`$ as the distinct residues. We may thus partition $`\mathcal{A}_L`$ via $`\mathcal{A}_L = \bigsqcup_{r=1}^{m_p} \mathcal{A}_{p,r}`$, where $`\mathcal{A}_{p,r}`$ contains all typed 4-digit classical alleles carrying residue $`a_r`$ at site $`p`$.
 
 For each typed 4-digit classical HLA allele $`\alpha`$, `HLA_features.txt` provides binary allele presence $`x_{d,\alpha} \in \{0,1\}`$ (or `NA` when untyped) as opposed to allele counts, diploid allele dosage $`c_{d,\alpha} \in \{0, 1, 2\}`$ is inferred per donor $`d`$ for each $`L`$:
 
